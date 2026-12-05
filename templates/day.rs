@@ -9,8 +9,15 @@ fn part2(input: &str) -> i64 {
 fn main() {
     let input = std::fs::read_to_string("data/input/__YEAR__/__DAY__.txt").unwrap();
 
-    println!("Part 1: {}", part1(&input));
-    println!("Part 2: {}", part2(&input));
+    let start = Instant::now();
+    let p1 = part1(&input);
+    let d = Instant::now().duration_since(start);
+    println!("Part 1: {p1} ({}ms)", d.as_millis());
+
+    let start = Instant::now();
+    let p2 = part2(&input);
+    let d = Instant::now().duration_since(start);
+    println!("Part 2: {p2} ({}ms)", d.as_millis());
 }
 
 #[cfg(test)]
